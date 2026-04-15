@@ -1,0 +1,44 @@
+情绪模型训练与评估报告
+======================================================================
+标注样本来源：data/processed/sentiment_annotation_sample_filled.xlsx
+全量数据来源：data/processed/comments_clean.parquet
+
+一、实际使用的标注样本
+- 有效标注样本量：400
+- 训练集大小：320
+- 测试集大小：80
+- 标签分布：{'正向': 143, '中性': 194, '负向': 63}
+
+二、模型对比结果
+- TFIDF+LogisticRegression: accuracy=0.6500, precision_macro=0.5610, recall_macro=0.5477, f1_macro=0.5440
+- TFIDF+MultinomialNB: accuracy=0.6625, precision_macro=0.4435, recall_macro=0.5149, f1_macro=0.4758
+
+三、最终选用模型
+- 最优模型：TFIDF+LogisticRegression
+- 选择依据：以 f1_macro 为主指标，若并列则比较 accuracy。
+- 最终指标：accuracy=0.6500, precision_macro=0.5610, recall_macro=0.5477, f1_macro=0.5440
+
+四、分类评估明细（最佳模型）
+              precision    recall  f1-score   support
+
+          正向     0.6667    0.7586    0.7097        29
+          中性     0.6829    0.7179    0.7000        39
+          负向     0.3333    0.1667    0.2222        12
+
+    accuracy                         0.6500        80
+   macro avg     0.5610    0.5477    0.5440        80
+weighted avg     0.6246    0.6500    0.6318        80
+
+五、全量预测分布
+- 全量情绪分布：{'正向': 8298, '中性': 10956, '负向': 1888}
+- 负向占比：0.0893
+
+六、输出文件
+- 全量预测 XLSX：data/processed/comments_with_sentiment.xlsx
+- 全量预测 CSV：data/processed/comments_with_sentiment.csv
+- 混淆矩阵图：outputs/figures/sentiment_confusion_matrix.png
+- 误判样本：outputs/reports/sentiment_error_cases.txt
+- 典型样本：outputs/reports/sentiment_prediction_samples.txt
+- 指标 JSON：outputs/reports/sentiment_model_metrics.json
+- 摘要 JSON：outputs/reports/sentiment_summary.json
+- 混淆矩阵字体：Hiragino Sans GB

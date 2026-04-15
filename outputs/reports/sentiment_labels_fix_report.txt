@@ -1,0 +1,23 @@
+sentiment_labels.json 修复报告
+================================================
+
+源文件: data/processed/sentiment_labels.json
+备份文件: data/processed/sentiment_labels_backup_raw.json
+
+原始识别到的对象数: 400
+最终保留的合法对象数: 400
+重复样本ID数量: 0
+剔除的损坏/无效记录数: 0
+是否可以直接进入 merge_sentiment_labels 流程: 是
+
+校验规则:
+- 样本ID 非空
+- 评论文本 非空
+- 情绪标签 ∈ {正向, 中性, 负向}
+- 置信度 可转为数值
+- 标注理由 非空
+
+处理说明:
+- 已删除代码块标记、stdout/说明文本对应的非标注内容
+- 已将多个独立 JSON 数组合并为一个标准 JSON 数组
+- 重复样本ID按“最后一条合法记录”保留

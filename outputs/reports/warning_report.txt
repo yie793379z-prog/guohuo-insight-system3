@@ -1,0 +1,42 @@
+趋势预警分析报告
+======================================================================
+有效时间样本数：21142
+检测预警总数：3240
+图表字体：Hiragino Sans GB
+
+一、预警总览
+- 各类型预警数量：{'负向评论占比异常上升': 1702, '评论总量异常上升': 638, '负向主题热度异常上升': 513, '负向评论量异常上升': 387}
+- 噪声过滤前后预警数：3267 -> 3240
+- 过滤掉的咨询型事件数量：27
+
+二、最严重预警事件
+- 时间：2026-04-06 | 层级：平台×赛道 | 平台：微博 | 赛道：国产美妆
+- 类型：评论总量异常上升 | 指标值=41.0 | 历史均值=5.333333 | 环比=7.2
+- 涉及主题：无
+
+三、预警集中平台
+- Top 平台：{'小红书': 480, 'B站': 384, '抖音': 338, '快手': 249, '微博': 133}
+
+四、预警集中赛道
+- Top 赛道：{'国产数码家电': 379, '国产汽车': 369, '国产食品': 328, '国产家居': 317, '国产美妆': 299}
+
+五、负向主题与预警关系
+- 高风险负向主题：{'T1(小米、中国主题)': 156, 'T4(价格与性价比主题)': 119, 'T5(价格与性价比主题)': 91, 'T3(营销传播主题)': 83, 'T2(品牌、国货主题)': 64}
+
+六、对品牌运营的启示
+- 对触发频次高的平台与赛道，建议建立周度复盘机制。
+- 对负向主题持续升温的组合，建议建立专项整改闭环（产品/客服/价格策略）。
+- 对环比突增事件，建议在 24 小时内完成原因归因和响应。
+
+七、当前阈值配置
+- {'history_window': 6, 'min_history_points': 3, 'std_k': 2.5, 'mom_threshold': 0.8, 'ratio_abs_increase': 0.08, 'min_total_count': 30, 'min_negative_count': 8, 'min_topic_count': 6, 'consultation_ratio_threshold': 0.15, 'consultation_min_count': 8, 'max_topics_per_group': 5, 'max_tracks_for_plot': 8, 'max_events_for_case_samples': 12, 'sample_per_event': 5}
+
+八、输出文件
+- 预警表：outputs/tables/warning_results.csv
+- 预警表：outputs/tables/warning_results.xlsx
+- 案例：outputs/reports/warning_case_samples.txt
+- 图表：outputs/figures/warning_monthly_negative_ratio_trend.png
+- 图表：outputs/figures/warning_platform_negative_ratio_trend.png
+- 图表：outputs/figures/warning_track_negative_ratio_trend.png
+- 图表：outputs/figures/warning_events_timeline.png
+- 图表：outputs/figures/warning_negative_topic_trend.png

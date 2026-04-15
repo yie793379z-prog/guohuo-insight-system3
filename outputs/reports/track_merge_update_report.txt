@@ -1,0 +1,102 @@
+赛道口径统一与全量重生成报告
+========================================================================
+
+一、赛道映射关系
+- 国产数码 + 国产数码家电 => 国产数码家电
+  原始计数：主类=4000，并入类=183；合并后=4183
+- 国产文创 + 国产潮玩 + 国产文创潮玩 => 国产文创和潮玩
+  原始计数：国产文创=1577，国产潮玩+国产文创潮玩=816；合并后=2393
+- 国产服装鞋包 + 国产服饰 => 国产服饰
+  原始计数：主类=162，并入类=2431；合并后=2593
+- 国产美妆 + 国产美妆护肤 => 国产美妆
+  原始计数：主类=3694，并入类=194；合并后=3888
+- 国产食品 + 国产食品饮料 => 国产食品
+  原始计数：主类=2937，并入类=185；合并后=3122
+
+二、原始数据处理情况
+- 已创建备份：data/raw/comments_raw_backup_before_track_merge.xlsx
+- 已创建备份：data/raw/原始数据_backup_before_track_merge.xlsx
+- 已直接更新：data/raw/comments_raw.xlsx
+- 已同步更新：data/raw/原始数据.xlsx
+- comments_raw 当前赛道分布：
+  - 国产汽车: 4288
+  - 国产数码家电: 4183
+  - 国产美妆: 3888
+  - 国产家居: 3172
+  - 国产食品: 3122
+  - 国产服饰: 2593
+  - 国产文创和潮玩: 2393
+
+三、合并后的最终赛道列表
+- 国产汽车
+- 国产数码家电
+- 国产美妆
+- 国产家居
+- 国产食品
+- 国产服饰
+- 国产文创和潮玩
+
+四、代码修改文件
+- src/utils/track_utils.py
+- src/data_cleaning.py
+- src/eda_analysis.py
+- src/sentiment_label_prep.py
+- src/sentiment_model.py
+- src/sentiment_analysis_report.py
+- src/topic_model.py
+- src/warning_engine.py
+- app/streamlit_app.py
+
+五、数据与结果更新文件
+- data/raw/comments_raw.xlsx
+- data/raw/原始数据.xlsx
+- data/raw/comments_raw_backup_before_track_merge.xlsx
+- data/raw/原始数据_backup_before_track_merge.xlsx
+- 以下结果已重新生成：
+  - data/processed/comments_clean.xlsx
+  - data/processed/comments_clean.csv
+  - data/processed/sentiment_annotation_sample.xlsx
+  - data/processed/sentiment_annotation_sample.csv
+  - data/processed/sentiment_annotation_sample_filled.xlsx
+  - data/processed/sentiment_annotation_sample_filled.csv
+  - data/processed/comments_with_sentiment.xlsx
+  - data/processed/comments_with_sentiment.csv
+  - data/processed/comments_with_topics.xlsx
+  - data/processed/comments_with_topics.csv
+  - outputs/figures/*
+  - outputs/tables/*
+  - outputs/reports/data_cleaning_report.txt
+  - outputs/reports/eda_report.txt
+  - outputs/reports/eda_summary.json
+  - outputs/reports/sentiment_label_prep_report.txt
+  - outputs/reports/merge_sentiment_labels_report.txt
+  - outputs/reports/sentiment_model_report.txt
+  - outputs/reports/sentiment_model_metrics.json
+  - outputs/reports/sentiment_summary.json
+  - outputs/reports/sentiment_error_cases.txt
+  - outputs/reports/sentiment_prediction_samples.txt
+  - outputs/reports/sentiment_analysis_report.txt
+  - outputs/reports/sentiment_case_samples.txt
+  - outputs/reports/topic_model_report.txt
+  - outputs/reports/topic_summary.json
+  - outputs/reports/topic_case_samples.txt
+  - outputs/reports/warning_report.txt
+  - outputs/reports/warning_report.json
+  - outputs/reports/warning_case_samples.txt
+
+六、旧赛道名称残留检查
+- 结构化赛道字段无旧赛道名称残留。
+- 已检查原始数据、清洗后数据、标注样本、情绪结果、主题结果的赛道字段。
+- 已检查主要报告、统计表、图表关联输出；报告和统计口径已切换为新赛道名称。
+- 说明：原始评论正文中若用户自己提到旧赛道词汇，属于语料内容，不做篡改。
+
+七、如何检查结果是否正确
+- 检查原始数据：打开 data/raw/comments_raw.xlsx，确认“细分赛道”仅包含 7 个最终赛道。
+- 检查主结果：打开 data/processed/comments_with_topics.xlsx，确认“细分赛道”列仅包含统一后的赛道。
+- 检查图表与表格：查看 outputs/tables/04_track_distribution.csv、track_sentiment_crosstab.csv、topic_keywords_by_track.csv、warning_results.csv。
+- 检查文本报告：查看 outputs/reports/eda_report.txt、sentiment_analysis_report.txt、topic_model_report.txt、warning_report.txt。
+- 检查页面：运行 python -m streamlit run app/streamlit_app.py，确认侧边栏赛道筛选器只显示 7 个统一赛道，且页面图表与表格名称一致。
+
+八、本次自检结果
+- 主流程已按新赛道口径重跑：data_cleaning -> eda_analysis -> sentiment_label_prep -> merge_sentiment_labels -> sentiment_model -> sentiment_analysis_report -> topic_model -> warning_engine
+- system_check --target full 已通过（存在 Python 版本推荐提示和 stopwords.txt 缺失提示，但不影响流程运行）。

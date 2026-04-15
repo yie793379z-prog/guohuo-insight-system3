@@ -1,0 +1,24 @@
+JSON 修复与情绪标注回填报告
+================================================
+
+[一] 输入文件
+- 样本文件: data/processed/sentiment_annotation_sample.xlsx
+- JSON 文件: data/processed/sentiment_labels.json
+
+[二] 统计结果
+- 样本文件总行数: 400
+- JSON 原始文本长度: 55821
+- JSON 成功解析条数: 400
+- 成功匹配条数: 400
+- 按样本ID匹配成功条数: 400
+- 按评论文本匹配成功条数: 0
+- 未匹配条数: 0
+- 重复匹配异常数: 0
+- 缺失关键字段条数: 0
+- 非字典记录跳过数: 0
+
+[三] 输出文件
+- 清理后 JSON: data/processed/sentiment_labels_cleaned.json
+- 回填结果 Excel: data/processed/sentiment_annotation_sample_filled.xlsx
+- 回填结果 CSV: data/processed/sentiment_annotation_sample_filled.csv
+- 统计报告: outputs/reports/merge_sentiment_labels_report.txt

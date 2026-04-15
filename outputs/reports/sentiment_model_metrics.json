@@ -1,0 +1,29 @@
+{
+  "annotation_path": "data/processed/sentiment_annotation_sample_filled.xlsx",
+  "train_sample_size": 400,
+  "train_size": 320,
+  "test_size": 80,
+  "label_distribution": {
+    "正向": 143,
+    "中性": 194,
+    "负向": 63
+  },
+  "candidates": [
+    {
+      "model_name": "TFIDF+LogisticRegression",
+      "accuracy": 0.65,
+      "precision_macro": 0.560976,
+      "recall_macro": 0.547745,
+      "f1_macro": 0.543967
+    },
+    {
+      "model_name": "TFIDF+MultinomialNB",
+      "accuracy": 0.6625,
+      "precision_macro": 0.443494,
+      "recall_macro": 0.514884,
+      "f1_macro": 0.475758
+    }
+  ],
+  "best_model": "TFIDF+LogisticRegression",
+  "best_classification_report": "              precision    recall  f1-score   support\n\n          正向     0.6667    0.7586    0.7097        29\n          中性     0.6829    0.7179    0.7000        39\n          负向     0.3333    0.1667    0.2222        12\n\n    accuracy                         0.6500        80\n   macro avg     0.5610    0.5477    0.5440        80\nweighted avg     0.6246    0.6500    0.6318        80\n"
+}

@@ -1,0 +1,207 @@
+最终复现报告
+================================================
+
+一、审计范围
+------------------------------------------------
+本次重点检查了以下文件与链路：
+
+1. 项目入口与配置
+- config.py
+- run.py
+- run_pipeline.sh
+- run_pipeline.bat
+- run_pipeline.ps1
+- setup_env.sh
+
+2. 复现与自检相关模块
+- src/system_check.py
+- src/data_cleaning.py
+
+3. 展示与说明文档
+- app/streamlit_app.py
+- README.md
+- readme.txt
+
+4. 打包与提交辅助
+- scripts/package_project.py
+- .gitignore
+
+5. 主流程运行链路
+- data_cleaning
+- eda_analysis
+- sentiment_label_prep
+- merge_sentiment_labels
+- sentiment_model
+- sentiment_analysis_report
+- topic_model
+- warning_engine
+- Streamlit 展示
+
+
+二、项目运行主链路
+------------------------------------------------
+标准主流程如下：
+
+1. python -m src.data_cleaning
+2. python -m src.eda_analysis
+3. python -m src.sentiment_label_prep
+4. python -m src.merge_sentiment_labels
+5. python -m src.sentiment_model
+6. python -m src.sentiment_analysis_report
+7. python -m src.topic_model
+8. python -m src.warning_engine
+9. python -m streamlit run app/streamlit_app.py
+
+脚本入口如下：
+- macOS / Linux：run_pipeline.sh
+- Windows CMD：run_pipeline.bat
+- Windows PowerShell：run_pipeline.ps1
+- Python 主入口：run.py
+
+
+三、当前可复现性判断
+------------------------------------------------
+判断结果：可复现性较高，已达到“交付前可提交”状态。
+
+原因：
+- 路径已统一为项目相对路径管理
+- 一键脚本已补足“先自检、再运行”的保护
+- 主流程在项目虚拟环境中实际跑通
+- Streamlit 所需主数据已具备
+- 提交说明文档已补齐为可直接执行版本
+
+
+四、审计发现的风险
+------------------------------------------------
+1. 高风险项（已处理）
+- run.py 在导入阶段就加载重依赖，缺环境时会直接中断，报错不够友好
+- run_pipeline.sh / run_pipeline.bat / run_pipeline.ps1 对当前工作目录有隐含依赖
+- run_pipeline.ps1 对外部 python 进程的失败码处理不严格，存在“带错继续跑”风险
+- system_check 原先把主流程依赖与 Streamlit 依赖混在一起，不利于评委快速判断
+- system_check 原先未体现 Python 版本的真实兼容边界，项目源码实际要求至少 Python 3.10
+- setup_env.sh 原先会尝试复用 .venv_backup，本机环境残留可能干扰异机复现
+- 原始数据文件存在 comments_raw.xlsx 与 原始数据.xlsx 两种命名，默认入口不够稳健
+
+2. 中风险项（已处理或已说明）
+- 提交说明文档不足以支撑陌生机器快速复现
+- 一键脚本没有统一先执行系统自检
+- Streamlit 启动前缺少明确的主数据检查说明
+- 打包时会带上大量结果文件，虽然不影响运行，但需在说明文档中交代“哪些必须保留、哪些可删”
+
+3. 低风险项（保留说明）
+- 不同机器的中文字体不同，图表字体存在差异
+- 某些历史输出报告中可能保留本机绝对路径文本，但不影响程序运行与分析结论
+- 若评委机器使用 Python 3.14 等更高版本，自检会给出“非推荐版本”提示，但不阻断运行
+
+
+五、已实施修改
+------------------------------------------------
+1. config.py
+- 新增原始数据候选路径与 resolve_raw_comments_file()
+- 作用：兼容 comments_raw.xlsx 与 原始数据.xlsx 两种命名，减少换机器后因文件名不一致导致的报错
+
+2. src/data_cleaning.py
+- 接入 resolve_raw_comments_file()
+- 运行时打印实际使用的输入文件路径
+- 作用：增强原始数据入口兼容性，不改变清洗逻辑与结果
+
+3. src/system_check.py
+- 重写为分目标自检：base / pipeline / streamlit / full
+- 新增脚本文件检查、输出目录写权限检查、主流程训练输入检查、Streamlit 主数据检查
+- 将 Python 最低版本要求明确为 3.10，推荐版本仍读取 python_version.txt
+- 作用：让评委能更快定位“环境问题、数据问题、可视化问题”分别出在哪一层
+
+4. run.py
+- 改为先执行 pipeline 自检，再延迟导入业务模块
+- 新增 --skip-check 参数
+- 作用：缺环境时先给出结构化自检结果，而不是直接在 import 阶段崩溃
+
+5. run_pipeline.sh
+- 增加脚本目录定位并自动切回项目根目录
+- 改为直接调用 .venv/bin/python
+- 在正式运行前先执行 src.system_check --target pipeline
+- 作用：避免因从其他目录启动脚本而导致模块导入失败或路径失效
+
+6. run_pipeline.bat
+- 增加 cd /d "%~dp0"
+- 增加主流程自检步骤
+- 作用：增强 Windows CMD 环境下的可移植性
+
+7. run_pipeline.ps1
+- 增加 Set-Location $PSScriptRoot
+- 增加 Invoke-Step 包装函数并检查 $LASTEXITCODE
+- 增加主流程自检步骤
+- 作用：避免 PowerShell 在某一步失败后继续向后执行
+
+8. setup_env.sh
+- 增加脚本目录定位并自动切回项目根目录
+- 去掉对 .venv_backup 的复用逻辑
+- 改为直接使用 .venv/bin/python 安装依赖与执行基础自检
+- 作用：避免本机旧环境污染交付流程
+
+9. readme.txt
+- 新增完整中文最终提交说明
+- 覆盖项目简介、目录说明、环境要求、安装步骤、数据准备、一键运行、分步运行、Streamlit 启动、常见问题、提交建议、评委快速验证
+
+10. README.md
+- 重写为简洁版本，并明确指向 readme.txt 作为最终交付文档
+
+
+六、问题解决情况
+------------------------------------------------
+已解决的问题：
+- 工作目录不一致导致的脚本运行风险
+- 入口脚本缺少运行前自检的问题
+- PowerShell 脚本错误码失控的问题
+- 原始数据双命名导致的读取脆弱性
+- 缺依赖时 run.py 报错位置过早的问题
+- 文档不完整、不适合提交的问题
+- Python 版本边界描述不清的问题
+
+仍依赖外部条件的问题：
+- 机器必须能本地安装 requirements.txt 中的依赖
+- 图表中文显示效果仍依赖系统字体
+- 若提交平台对包体积有限制，需人工决定是否只保留关键结果文件
+- 若评委不使用推荐的 Python 3.11，自检会给出版本提示
+
+
+七、验证记录
+------------------------------------------------
+已执行并确认的验证：
+
+1. python3 -m src.system_check --target pipeline
+- 结果：在系统 Python 3.9.6 下正确失败
+- 说明：现在会清楚提示“Python 版本过低、缺少 scikit-learn”，而不是直接语法错误
+
+2. ./.venv/bin/python -m src.system_check --target full
+- 结果：通过
+- 警告项：
+  - 当前虚拟环境版本为 Python 3.14.3，高于推荐的 3.11
+  - 未提供 data/raw/stopwords.txt，但代码已内置停用词回退
+
+3. ./.venv/bin/python run.py --skip-check
+- 结果：完整主链路实际运行成功
+- 覆盖：data_cleaning、eda_analysis、sentiment_model、topic_model、warning_engine
+
+4. bash -n run_pipeline.sh
+- 结果：通过
+
+5. bash -n setup_env.sh
+- 结果：通过
+
+6. python3 scripts/package_project.py --dry-run
+- 结果：通过
+- 说明：readme.txt 已被纳入打包清单
+
+
+八、交付结论
+------------------------------------------------
+当前项目已完成“最终交付前复现优化”：
+- 不改变业务功能
+- 不改变分析逻辑
+- 不改变分析结论
+- 仅对环境自检、路径兼容、脚本稳健性和交付文档做了最小侵入增强
+
+建议提交时：
+- 保留源码、脚本、readme.txt、标准输入数据和关键中间/结果文件
+- 删除 .venv、缓存、日志和临时打包文件

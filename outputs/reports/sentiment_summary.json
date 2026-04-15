@@ -1,0 +1,27 @@
+{
+  "total_rows": 21142,
+  "negative_ratio": 0.0893,
+  "sentiment_counts_cn": {
+    "正向": 8298,
+    "中性": 10956,
+    "负向": 1888
+  },
+  "sentiment_counts": {
+    "positive": 8298,
+    "neutral": 10956,
+    "negative": 1888
+  },
+  "best_model": "TFIDF+LogisticRegression",
+  "train_sample_size": 400,
+  "train_size": 320,
+  "test_size": 80,
+  "metrics": {
+    "accuracy": 0.65,
+    "precision_macro": 0.560976,
+    "recall_macro": 0.547745,
+    "f1_macro": 0.543967
+  },
+  "output_csv": "data/processed/comments_with_sentiment.csv",
+  "output_xlsx": "data/processed/comments_with_sentiment.xlsx",
+  "confusion_matrix_figure": "outputs/figures/sentiment_confusion_matrix.png"
+}

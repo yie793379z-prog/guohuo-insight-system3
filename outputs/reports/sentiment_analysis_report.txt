@@ -1,0 +1,59 @@
+情绪分析报告
+======================================================================
+输入文件：data/processed/comments_with_sentiment.parquet
+总样本量：21142
+有效时间样本量：21142
+中文字体配置：Hiragino Sans GB
+
+一、整体情绪格局
+- 正向：8298 条
+- 中性：10956 条
+- 负向：1888 条
+- 三分类占比：正向 39.25%，中性 51.82%，负向 8.93%
+- 主导情绪：中性
+- 平均预测置信度：0.4596
+
+二、各平台差异
+- 负向占比最高平台：B站（15.14%）
+- 负向占比最低平台：淘宝（0.33%）
+- 平台×情绪交叉表与热力图已输出，可用于平台侧口碑对比。
+
+三、各赛道差异
+- 负向占比最高赛道：国产食品（11.52%）
+- 赛道×情绪交叉表与热力图已输出，可用于赛道风险筛查。
+
+四、负向风险点
+- 负向评论量 Top 组合：
+  - 抖音 × 国产家居：173 条
+  - 抖音 × 国产汽车：172 条
+  - 抖音 × 国产食品：163 条
+  - 抖音 × 国产数码家电：125 条
+  - 抖音 × 国产美妆：119 条
+  - 抖音 × 国产服饰：112 条
+  - 快手 × 国产汽车：104 条
+  - 快手 × 国产食品：88 条
+  - 快手 × 国产美妆：78 条
+  - 小红书 × 国产汽车：76 条
+
+五、可用于后续预警的发现
+- 月度负向占比峰值：2022-02（50.00%）
+- 趋势判断：近三个月负向占比低于前序三个月，整体风险有缓和迹象。
+
+六、输出文件
+- 统计表：
+  - outputs/tables/sentiment_overall_distribution.csv
+  - outputs/tables/platform_sentiment_crosstab.csv
+  - outputs/tables/track_sentiment_crosstab.csv
+  - outputs/tables/platform_track_sentiment_key_combos.csv
+  - outputs/tables/monthly_sentiment_trend_counts.csv
+  - outputs/tables/monthly_sentiment_trend_ratios.csv
+  - outputs/tables/monthly_platform_sentiment_trend.csv
+  - outputs/tables/monthly_track_sentiment_trend.csv
+- 图表：
+  - outputs/figures/sentiment_overall_distribution_bar.png
+  - outputs/figures/platform_sentiment_stacked_bar.png
+  - outputs/figures/track_sentiment_stacked_bar.png
+  - outputs/figures/monthly_negative_ratio_trend.png
+  - outputs/figures/platform_sentiment_heatmap.png
+  - outputs/figures/track_sentiment_heatmap.png
+- 样本案例：outputs/reports/sentiment_case_samples.txt

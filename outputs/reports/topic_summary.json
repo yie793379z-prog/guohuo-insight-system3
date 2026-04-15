@@ -1,0 +1,33 @@
+{
+  "total_rows": 21142,
+  "overall_topic_distribution": {
+    "T1": 2783,
+    "T2": 5950,
+    "T3": 731,
+    "T4": 1469,
+    "T5": 2852,
+    "T6": 3256,
+    "T7": 1018,
+    "T8": 1475
+  },
+  "negative_topic_distribution": {
+    "T1": 428,
+    "T2": 333,
+    "T3": 311,
+    "T4": 389,
+    "T5": 311
+  },
+  "topic_counts": {
+    "quality": 0,
+    "price": 700,
+    "service": 311,
+    "logistics": 0,
+    "marketing": 311
+  },
+  "keyword_tables": {
+    "overall": "outputs/tables/topic_keywords_overall.csv",
+    "track": "outputs/tables/topic_keywords_by_track.csv",
+    "platform": "outputs/tables/topic_keywords_by_platform.csv",
+    "negative": "outputs/tables/topic_keywords_negative.csv"
+  }
+}
