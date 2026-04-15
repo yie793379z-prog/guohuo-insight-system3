@@ -781,7 +781,7 @@ def render_insight_page(df: pd.DataFrame, warning_df: pd.DataFrame) -> None:
         top_warn = warning_df.sort_values("严重程度分", ascending=False).head(10)
         st.dataframe(top_warn, width="stretch", hide_index=True)
 
-    st.markdown("### 离线报告摘要（可复制到答辩稿）")
+    st.markdown("### 离线报告摘要")
     with st.expander("情绪分析报告摘要"):
         st.text(load_text_file(REPORT_SENTIMENT_TXT))
     with st.expander("主题分析报告摘要"):
