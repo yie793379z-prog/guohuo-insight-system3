@@ -695,7 +695,7 @@ def render_warning_page(df: pd.DataFrame, warning_df: pd.DataFrame) -> None:
         if fig is not None:
             render_plotly_chart(fig)
 
-    st.markdown("#### 重点预警案例（来自离线报告）")
+    st.markdown("#### 重点预警案例")
     warning_case_text = load_text_file(REPORT_WARNING_CASE)
     st.text_area("warning_case_samples.txt", warning_case_text, height=380)
 
@@ -796,7 +796,7 @@ def main() -> None:
     st.set_page_config(page_title=PROJECT_NAME, layout="wide")
 
     st.title(PROJECT_NAME)
-    st.caption("比赛答辩展示版")
+    st.caption("")
 
     try:
         data_df, data_path = load_main_data()
